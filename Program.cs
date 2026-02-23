@@ -33,7 +33,9 @@ builder.Services.AddSingleton<IModbusMaster>(sp =>
   return factory.CreateMaster(tcpClient);
 });
 
+builder.Services.AddHostedService<OpcUaMonitorService>();
 builder.Services.AddHostedService<ModbusMonitorService>();
+builder.Services.AddSingleton<ModbusFactory>();
 
 var app = builder.Build();
 

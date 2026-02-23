@@ -4,6 +4,5 @@ namespace RelTestTask.Controllers
 {
   public class ModbusHub : Hub
   {
-
   }
 }

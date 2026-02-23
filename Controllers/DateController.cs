@@ -16,6 +16,7 @@ namespace RelTestTask.Controllers
     [HttpGet("GetValues")]
     public async Task<double[]> GetValuesAsync()
     {
+
       var v1 = await master.ReadHoldingRegistersAsync(1, 512, 1);
       var v2 = await master.ReadHoldingRegistersAsync(1, 514, 1);
       var v3 = await master.ReadHoldingRegistersAsync(1, 516, 1);
