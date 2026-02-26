@@ -8,20 +8,17 @@ namespace RelTestTask.Controllers
   public class OpcUaMonitorService : BackgroundService
   {
     private readonly IHubContext<ModbusHub> _hubContext;
-    private readonly string _endpointUrl = "opc.tcp://127.0.0.1:54000";
+    private readonly string _endpointUrl = "opc.tcp://10.1.0.5:54000";
 
-    // Логические теги, которые нужно слушать.
-    // Сейчас для теста все, кроме Coil, могут указывать на один и тот же OPC‑узел.
-    // В бою сюда подставишь реальные NodeId для I1, I2, I3, U1, U2, U3 и Coil.
     private readonly (string Name, string NodeId, bool IsCoil)[] _tags = new[]
     {
-      ("I1",  "ns=1;s=PN_SIMULATOR.PD_SIMULATOR.Saw", false),
-      ("I2",  "ns=1;s=PN_SIMULATOR.PD_SIMULATOR.Saw", false),
-      ("I3",  "ns=1;s=PN_SIMULATOR.PD_SIMULATOR.Saw", false),
-      ("U1",  "ns=1;s=PN_SIMULATOR.PD_SIMULATOR.Saw", false),
-      ("U2",  "ns=1;s=PN_SIMULATOR.PD_SIMULATOR.Saw", false),
-      ("U3",  "ns=1;s=PN_SIMULATOR.PD_SIMULATOR.Sin", false),
-      ("Coil","ns=1;s=PN_SIMULATOR.PD_SIMULATOR.Vibrator", true)
+      ("I1",  "ns=1;s=TestNode.TestModbus.V1", false),
+      ("I2",  "ns=1;s=TestNode.TestModbus.V2", false),
+      ("I3",  "ns=1;s=TestNode.TestModbus.V3", false),
+      ("U1",  "ns=1;s=TestNode.TestModbus.I1", false),
+      ("U2",  "ns=1;s=TestNode.TestModbus.I2", false),
+      ("U3",  "ns=1;s=TestNode.TestModbus.I3", false),
+      ("Coil","ns=1;s=TestNode.TestModbus.Connection", true)
     };
 
     private Session _session;
